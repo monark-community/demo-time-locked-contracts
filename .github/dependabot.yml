@@ -8,6 +8,17 @@ updates:
     open-pull-requests-limit: 10
     labels:
       - "dependencies"
+    # One PR a week for every minor and patch update; majors still come one by one.
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      # @types/node follows the Node major in engines.node, not the newest Node.
+      - dependency-name: "@types/node"
+        update-types:
+          - "version-update:semver-major"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
@@ -16,3 +27,7 @@ updates:
     open-pull-requests-limit: 5
     labels:
       - "dependencies"
+    groups:
+      actions:
+        patterns:
+          - "*"
